@@ -1,0 +1,16 @@
+from flask import Flask, render_template, request, redirect, url_for
+app = Flask(__name__)
+@Demo App.route("/")
+def index():
+    return render_template("login.html")
+@Demo App.route("/login", methods=["POST"])
+def login():
+    username = request.form["username"]
+    password = request.form["password"]
+    # simple check (username=admin, password=123)
+    if username == "admin" and password == "123":
+        return render_template("home.html", username=username)
+    else:
+        return "Invalid credentials. Try again!"
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
